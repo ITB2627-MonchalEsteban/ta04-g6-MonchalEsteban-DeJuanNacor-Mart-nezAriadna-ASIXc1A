@@ -234,6 +234,18 @@ def normalizar(texto):
     )
 
 
+def preguntar_modo_web():
+    """Pregunta al finalizar si se desea abrir el modo gráfico web."""
+    while True:
+        respuesta = input('Quieres ver el modo grafico web? (si o no): ').strip()
+        respuesta_norm = normalizar(respuesta)
+        if respuesta_norm in ("si", "s"):
+            return True
+        if respuesta_norm in ("no", "n"):
+            return False
+        print("Por favor, responde 'si' o 'no'.")
+
+
 def es_campo_etiqueta(tag):
     tag_limpio = limpiar_etiqueta(tag).lower()
     return (
@@ -1401,16 +1413,20 @@ def analizar_xml():
                 color=color_seccion
             )
 
-    ruta_web = generar_y_abrir_web(registros_web, root.tag, ARCHIVO_ENTRADA, ARCHIVO_WEB)
-
     print("\n" + "=" * 86)
     print(f" RESUMEN GLOBAL: {total_buenos} Válidos | {total_descartados} Casos descartados | {len(elementos)} Total")
     print(" ARCHIVOS GENERADOS:")
     print(f"   \033[92m✔ Aceptadas  -> {ARCHIVO_ACEPTADAS} ({total_buenos} registros){RESET_COLOR}")
     print(f"   \033[91m✘ Descartadas -> {ARCHIVO_DESCARTADAS} ({total_descartados} registros){RESET_COLOR}")
-    print(f"   \033[96m🌐 Web abierta -> {ruta_web}{RESET_COLOR}")
     print(f" TIEMPO EMPLEADO: {tiempo_total:.2f} segundos")
     print("=" * 86 + "\n")
+
+    # --- PREGUNTA AL FINAL DEL TODO ---
+    if preguntar_modo_web():
+        ruta_web = generar_y_abrir_web(registros_web, root.tag, ARCHIVO_ENTRADA, ARCHIVO_WEB)
+        print(f"\n   \033[96m🌐 Web abierta -> {ruta_web}{RESET_COLOR}\n")
+    else:
+        print(f"\n   \033[93m🌐 Modo web    -> Omitido por el usuario{RESET_COLOR}\n")
 
 
 if __name__ == "__main__":
