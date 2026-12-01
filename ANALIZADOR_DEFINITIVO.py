@@ -18,9 +18,9 @@ if hasattr(sys.stdout, "reconfigure"):
 
 # --- CONFIGURACIÓN ---
 ARCHIVO_ENTRADA = sys.argv[1] if len(sys.argv) > 1 else "incidencies.xml"
-ARCHIVO_ACEPTADAS = "incidencias_aceptadas.xml"
-ARCHIVO_DESCARTADAS = "incidencias_descartadas.xml"
-ARCHIVO_WEB = "auditoria_incidencias.html"
+ARCHIVO_ACEPTADAS = "incidencies_aceptadas.xml"
+ARCHIVO_DESCARTADAS = "incidencies_descartadas.xml"
+ARCHIVO_WEB = "auditoria_incidencies.html"
 
 ANIO_MINIMO = 2024
 ANIO_MAXIMO = 2027
@@ -613,7 +613,7 @@ def generar_y_abrir_web(registros_web, root_tag, archivo_origen, ruta_html=ARCHI
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Auditoría Manual de Incidencias IT</title>
+  <title>Auditoría Manual de incidencies IT</title>
   <link rel="icon" type="image/svg+xml" href="{favicon_svg}" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
@@ -847,7 +847,7 @@ def generar_y_abrir_web(registros_web, root_tag, archivo_origen, ruta_html=ARCHI
         {LOGO_SVG}
       </div>
       <div class="brand">
-        <h1>Auditoría Manual de Incidencias IT</h1>
+        <h1>Auditoría Manual de incidencies IT</h1>
         <p id="subtitulo">Cargando datos...</p>
       </div>
     </div>
@@ -860,7 +860,7 @@ def generar_y_abrir_web(registros_web, root_tag, archivo_origen, ruta_html=ARCHI
   <div class="container">
     <div class="kpi-grid">
       <div class="kpi">
-        <div class="kpi-label">Total Incidencias</div>
+        <div class="kpi-label">Total incidencies</div>
         <div class="kpi-value" id="kpiTotal">0</div>
         <div class="kpi-sub">Registros analizados</div>
       </div>
@@ -903,7 +903,7 @@ def generar_y_abrir_web(registros_web, root_tag, archivo_origen, ruta_html=ARCHI
         </select>
         <button class="btn btn-amber" onclick="deshacerTodo()">Restaurar todo</button>
       </div>
-      <div id="listaIncidencias" class="list"></div>
+      <div id="listaincidencies" class="list"></div>
     </section>
 
     <!-- FASE 2: GRÁFICAS Y EXPORTACIÓN -->
@@ -914,7 +914,7 @@ def generar_y_abrir_web(registros_web, root_tag, archivo_origen, ruta_html=ARCHI
             {LOGO_SVG}
           </div>
           <div>
-            <strong>Informe Gráfico de Incidencias IT</strong>
+            <strong>Informe Gráfico de incidencies IT</strong>
             <div style="font-size: 0.83rem; color: var(--muted);">Las gráficas y los archivos reflejan todos tus cambios manuales al instante.</div>
           </div>
         </div>
@@ -935,19 +935,19 @@ def generar_y_abrir_web(registros_web, root_tag, archivo_origen, ruta_html=ARCHI
           <div class="chart-wrap"><canvas id="chartMotivos"></canvas></div>
         </div>
         <div class="chart-box">
-          <h3>Incidencias Válidas por Idioma</h3>
+          <h3>incidencies Válidas por Idioma</h3>
           <div class="chart-wrap"><canvas id="chartIdiomas"></canvas></div>
         </div>
         <div class="chart-box">
-          <h3>Incidencias Válidas por Mes</h3>
+          <h3>incidencies Válidas por Mes</h3>
           <div class="chart-wrap"><canvas id="chartMes"></canvas></div>
         </div>
         <div class="chart-box">
-          <h3>Incidencias Válidas por Día de la Semana</h3>
+          <h3>incidencies Válidas por Día de la Semana</h3>
           <div class="chart-wrap"><canvas id="chartDia"></canvas></div>
         </div>
         <div class="chart-box">
-          <h3>Incidencias Válidas por Franja Horaria</h3>
+          <h3>incidencies Válidas por Franja Horaria</h3>
           <div class="chart-wrap"><canvas id="chartFranja"></canvas></div>
         </div>
       </div>
@@ -956,7 +956,7 @@ def generar_y_abrir_web(registros_web, root_tag, archivo_origen, ruta_html=ARCHI
 
   <script>
     const META = {meta_json};
-    let INCIDENCIAS = {datos_json};
+    let incidencies = {datos_json};
     let charts = {{}};
 
     document.getElementById("subtitulo").textContent =
@@ -980,10 +980,10 @@ def generar_y_abrir_web(registros_web, root_tag, archivo_origen, ruta_html=ARCHI
     }}
 
     function actualizarKPIs() {{
-      const total = INCIDENCIAS.length;
-      const ok = INCIDENCIAS.filter(x => x.estado === "aceptada").length;
+      const total = incidencies.length;
+      const ok = incidencies.filter(x => x.estado === "aceptada").length;
       const bad = total - ok;
-      const mod = INCIDENCIAS.filter(x => x.estado !== x.estadoOriginal || x.motivo !== x.motivoOriginal).length;
+      const mod = incidencies.filter(x => x.estado !== x.estadoOriginal || x.motivo !== x.motivoOriginal).length;
 
       document.getElementById("kpiTotal").textContent = total;
       document.getElementById("kpiOk").textContent = ok;
@@ -994,7 +994,7 @@ def generar_y_abrir_web(registros_web, root_tag, archivo_origen, ruta_html=ARCHI
 
       const sel = document.getElementById("filtroMotivo");
       const actual = sel.value;
-      const motivos = [...new Set(INCIDENCIAS.map(x => x.motivo).filter(Boolean))].sort();
+      const motivos = [...new Set(incidencies.map(x => x.motivo).filter(Boolean))].sort();
       sel.innerHTML = `<option value="">Todos los motivos</option>` +
         motivos.map(m => `<option value="${{escapeHtml(m)}}">${{escapeHtml(m)}}</option>`).join("");
       if (motivos.includes(actual)) sel.value = actual;
@@ -1007,7 +1007,7 @@ def generar_y_abrir_web(registros_web, root_tag, archivo_origen, ruta_html=ARCHI
       const fMotivo = document.getElementById("filtroMotivo").value;
       const fIdioma = document.getElementById("filtroIdioma").value;
 
-      const filtradas = INCIDENCIAS.filter(inc => {{
+      const filtradas = incidencies.filter(inc => {{
         const esMod = inc.estado !== inc.estadoOriginal || inc.motivo !== inc.motivoOriginal;
         if (fEstado === "aceptada" && inc.estado !== "aceptada") return false;
         if (fEstado === "descartada" && inc.estado !== "descartada") return false;
@@ -1021,9 +1021,9 @@ def generar_y_abrir_web(registros_web, root_tag, archivo_origen, ruta_html=ARCHI
         return true;
       }});
 
-      const cont = document.getElementById("listaIncidencias");
+      const cont = document.getElementById("listaincidencies");
       if (!filtradas.length) {{
-        cont.innerHTML = `<div class="empty">No hay incidencias que coincidan con los filtros actuales.</div>`;
+        cont.innerHTML = `<div class="empty">No hay incidencies que coincidan con los filtros actuales.</div>`;
         return;
       }}
 
@@ -1067,7 +1067,7 @@ def generar_y_abrir_web(registros_web, root_tag, archivo_origen, ruta_html=ARCHI
     }}
 
     function aceptar(id) {{
-      const inc = INCIDENCIAS.find(x => x.id === id);
+      const inc = incidencies.find(x => x.id === id);
       if (!inc) return;
       inc.estado = "aceptada";
       inc.motivo = "";
@@ -1075,7 +1075,7 @@ def generar_y_abrir_web(registros_web, root_tag, archivo_origen, ruta_html=ARCHI
     }}
 
     function descartar(id) {{
-      const inc = INCIDENCIAS.find(x => x.id === id);
+      const inc = incidencies.find(x => x.id === id);
       if (!inc) return;
       const motivo = prompt("Motivo del descarte manual:", inc.motivoOriginal || "Descarte manual");
       if (motivo === null) return;
@@ -1085,7 +1085,7 @@ def generar_y_abrir_web(registros_web, root_tag, archivo_origen, ruta_html=ARCHI
     }}
 
     function restaurarUno(id) {{
-      const inc = INCIDENCIAS.find(x => x.id === id);
+      const inc = incidencies.find(x => x.id === id);
       if (!inc) return;
       inc.estado = inc.estadoOriginal;
       inc.motivo = inc.motivoOriginal;
@@ -1093,8 +1093,8 @@ def generar_y_abrir_web(registros_web, root_tag, archivo_origen, ruta_html=ARCHI
     }}
 
     function deshacerTodo() {{
-      if (!confirm("¿Restaurar todas las incidencias a su estado automático original?")) return;
-      INCIDENCIAS.forEach(inc => {{
+      if (!confirm("¿Restaurar todas las incidencies a su estado automático original?")) return;
+      incidencies.forEach(inc => {{
         inc.estado = inc.estadoOriginal;
         inc.motivo = inc.motivoOriginal;
       }});
@@ -1154,8 +1154,8 @@ def generar_y_abrir_web(registros_web, root_tag, archivo_origen, ruta_html=ARCHI
 
     function renderGraficas() {{
       actualizarKPIs();
-      const validas = INCIDENCIAS.filter(x => x.estado === "aceptada");
-      const descartadas = INCIDENCIAS.filter(x => x.estado === "descartada");
+      const validas = incidencies.filter(x => x.estado === "aceptada");
+      const descartadas = incidencies.filter(x => x.estado === "descartada");
 
       crearGrafica("chartGlobal", "doughnut", ["Aceptadas (Válidas)", "Descartadas"], [validas.length, descartadas.length], ["#10b981", "#ef4444"]);
 
@@ -1189,7 +1189,7 @@ def generar_y_abrir_web(registros_web, root_tag, archivo_origen, ruta_html=ARCHI
     }}
 
     function exportarXML(tipo) {{
-      const lista = INCIDENCIAS.filter(x => x.estado === tipo);
+      const lista = incidencies.filter(x => x.estado === tipo);
       let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<${{META.rootTag}}>\n`;
       lista.forEach(inc => {{
         const attr = tipo === "descartada" ? ` motivo_descarte="${{escapeXml(inc.motivo)}}"` : "";
@@ -1200,16 +1200,16 @@ def generar_y_abrir_web(registros_web, root_tag, archivo_origen, ruta_html=ARCHI
         xml += `  </${{inc.tag}}>\n`;
       }});
       xml += `</${{META.rootTag}}>\n`;
-      const nombre = tipo === "aceptada" ? "incidencias_aceptadas_manual.xml" : "incidencias_descartadas_manual.xml";
+      const nombre = tipo === "aceptada" ? "incidencies_aceptadas_manual.xml" : "incidencies_descartadas_manual.xml";
       descargarArchivo(xml, nombre, "application/xml;charset=utf-8");
     }}
 
     function exportarCSV() {{
       const cab = ["ID", "Estado", "Motivo", "Idioma", "Nombre", "Equipo", "Fecha", "Mes", "Dia", "Franja", "Resumen"];
-      const filas = INCIDENCIAS.map(i => [
+      const filas = incidencies.map(i => [
         i.id, i.estado, i.motivo, i.idioma, i.nombre, i.equipo, i.fecha, i.mes, i.dia, i.franja, i.resumen
       ].map(v => `"${{String(v ?? "").replace(/"/g, '""')}}"`).join(","));
-      descargarArchivo([cab.join(","), ...filas].join("\\n"), "resumen_incidencias.csv", "text/csv;charset=utf-8");
+      descargarArchivo([cab.join(","), ...filas].join("\\n"), "resumen_incidencies.csv", "text/csv;charset=utf-8");
     }}
 
     renderLista();
@@ -1270,7 +1270,7 @@ def analizar_xml():
         "en": "Inglés (Válido)",
     }
 
-    for idx, item in enumerate(tqdm(elementos, desc="Analizando incidencias", unit="reg", colour="green"), start=1):
+    for idx, item in enumerate(tqdm(elementos, desc="Analizando incidencies", unit="reg", colour="green"), start=1):
         es_valido = True
         motivo_descarte = None
         idioma_detectado_final = None
@@ -1361,7 +1361,7 @@ def analizar_xml():
     print("\n" + "=" * 86)
     imprimir_logo_ascii()
     print("=" * 86)
-    print(f" INFORME DE INCIDENCIAS IT: '{ARCHIVO_ENTRADA}' | Etiqueta: <{nombre_etiqueta}>")
+    print(f" INFORME DE incidencies IT: '{ARCHIVO_ENTRADA}' | Etiqueta: <{nombre_etiqueta}>")
     print("=" * 86)
 
     imprimir_grafico_barras(
@@ -1380,18 +1380,18 @@ def analizar_xml():
         )
 
     titulos = [
-        ("departamento", "INCIDENCIAS VÁLIDAS POR DEPARTAMENTO / EQUIPO"),
-        ("categoria",    "INCIDENCIAS VÁLIDAS POR CATEGORÍA / TIPO DE FALLO"),
-        ("prioridad",    "INCIDENCIAS VÁLIDAS POR PRIORIDAD / URGENCIA"),
-        ("estado",       "INCIDENCIAS VÁLIDAS POR ESTADO ACTUAL"),
-        ("canal",        "INCIDENCIAS VÁLIDAS POR CANAL DE ENTRADA"),
+        ("departamento", "incidencies VÁLIDAS POR DEPARTAMENTO / EQUIPO"),
+        ("categoria",    "incidencies VÁLIDAS POR CATEGORÍA / TIPO DE FALLO"),
+        ("prioridad",    "incidencies VÁLIDAS POR PRIORIDAD / URGENCIA"),
+        ("estado",       "incidencies VÁLIDAS POR ESTADO ACTUAL"),
+        ("canal",        "incidencies VÁLIDAS POR CANAL DE ENTRADA"),
         ("tecnico",      "TOP TÉCNICOS ASIGNADOS (CASOS VÁLIDOS)"),
-        ("sede",         "INCIDENCIAS VÁLIDAS POR SEDE / UBICACIÓN"),
+        ("sede",         "incidencies VÁLIDAS POR SEDE / UBICACIÓN"),
         ("sla",          "CUMPLIMIENTO DE SLA / PLAZOS (CASOS VÁLIDOS)"),
-        ("anio",         "INCIDENCIAS VÁLIDAS POR AÑO DE INCIDENCIA (2024 - 2027)"),
-        ("mes",          "INCIDENCIAS VÁLIDAS POR MES DE INCIDENCIA"),
-        ("dia",          "INCIDENCIAS VÁLIDAS POR DÍA DE LA SEMANA DE INCIDENCIA"),
-        ("franja",       "INCIDENCIAS VÁLIDAS POR FRANJA HORARIA DE ENVÍO (MAÑANA / TARDE / NOCHE)"),
+        ("anio",         "incidencies VÁLIDAS POR AÑO DE INCIDENCIA (2024 - 2027)"),
+        ("mes",          "incidencies VÁLIDAS POR MES DE INCIDENCIA"),
+        ("dia",          "incidencies VÁLIDAS POR DÍA DE LA SEMANA DE INCIDENCIA"),
+        ("franja",       "incidencies VÁLIDAS POR FRANJA HORARIA DE ENVÍO (MAÑANA / TARDE / NOCHE)"),
     ]
 
     ordenes = {

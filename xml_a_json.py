@@ -10,8 +10,8 @@ if hasattr(sys.stdout, "reconfigure"):
 
 # --- CONFIGURACIÓN POR DEFECTO ---
 # Prioriza el archivo revisado manualmente en la web si existe; si no, usa el del analizador
-ARCHIVO_MANUAL = Path("incidencias_aceptadas_manual.xml")
-ARCHIVO_AUTO = Path("incidencias_aceptadas.xml")
+ARCHIVO_MANUAL = Path("incidencies_aceptadas_manual.xml")
+ARCHIVO_AUTO = Path("incidencies_aceptadas.xml")
 
 if len(sys.argv) > 1:
     ARCHIVO_XML_ENTRADA = Path(sys.argv[1])
@@ -79,7 +79,7 @@ def elemento_a_diccionario(elemento: ET.Element):
 
 
 def convertir_xml_a_json(ruta_xml: Path = ARCHIVO_XML_ENTRADA, ruta_json: Path = ARCHIVO_JSON_SALIDA):
-    """Lee el XML de incidencias aceptadas y lo traduce a un archivo JSON estructurado."""
+    """Lee el XML de incidencies aceptadas y lo traduce a un archivo JSON estructurado."""
     if not ruta_xml.exists():
         print(f"{ROJO}Error: No se encontró el archivo '{ruta_xml}'.{RESET}")
         print(
@@ -96,7 +96,7 @@ def convertir_xml_a_json(ruta_xml: Path = ARCHIVO_XML_ENTRADA, ruta_json: Path =
         return
 
     registros_xml = list(root)
-    incidencias_json = []
+    incidencies_json = []
 
     for idx, item in enumerate(registros_xml, start=1):
         registro = elemento_a_diccionario(item)
@@ -105,16 +105,16 @@ def convertir_xml_a_json(ruta_xml: Path = ARCHIVO_XML_ENTRADA, ruta_json: Path =
 
         # Asegura un índice correlativo limpio sin pisar los campos originales del XML
         registro_ordenado = {"indice": idx, **registro}
-        incidencias_json.append(registro_ordenado)
+        incidencies_json.append(registro_ordenado)
 
     estructura_final = {
         "metadata": {
             "archivo_origen": ruta_xml.name,
             "etiqueta_raiz": limpiar_etiqueta(root.tag),
             "fecha_exportacion": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            "total_aceptadas": len(incidencias_json),
+            "total_aceptadas": len(incidencies_json),
         },
-        "incidencias": incidencias_json,
+        "incidencies": incidencies_json,
     }
 
     with open(ruta_json, "w", encoding="utf-8") as f:
@@ -125,7 +125,7 @@ def convertir_xml_a_json(ruta_xml: Path = ARCHIVO_XML_ENTRADA, ruta_json: Path =
     print("=" * 72)
     print(f"  Archivo origen : {ruta_xml}")
     print(f"  Archivo JSON   : {VERDE}{ruta_json}{RESET}")
-    print(f"  Registros      : {VERDE}{len(incidencias_json)} incidencias aceptadas{RESET}")
+    print(f"  Registros      : {VERDE}{len(incidencies_json)} incidencies aceptadas{RESET}")
     print("=" * 72 + "\n")
 
 
